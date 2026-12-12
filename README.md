@@ -197,5 +197,25 @@ Păstrează folderul `ChromeSync` în locația din care l-ai încărcat. O nouă
 
 Pentru oprire, apasă **Oprește sunetul**. Înainte de a încărca un alt program din Arduino IDE, apasă **Deconectează Arduino** pentru a elibera portul USB.
 
+## Organizarea codului și verificări
 
+| Fișier sau director | Rol |
+| --- | --- |
+| `src/app.js` | Coordonează interfața, captura audio și conexiunea USB. |
+| `src/core/` | Conține logica pentru versuri, metadate și codarea mesajelor. |
+| `dist/rave-worklet.js` | Analizează sunetul și calculează valorile pentru bare. |
+| `dist/PocketRaveLive/` | Conține programul Arduino și animația de pornire. |
+| `ChromeSync/` | Conține extensia pentru citirea datelor playerului. |
+| `tests/` | Conține testele automate. |
+| `scripts/` | Pregătește aplicația și pachetele de publicat. |
 
+Pentru verificarea codului este necesar Node.js 24 sau mai nou.
+
+Din directorul proiectului, rulează:
+```bash
+npm ci
+npm run check
+```
+Verificările includ analiza statică, formatarea, construirea aplicației și testele automate pentru procesarea audio, mesajele USB, versuri și comunicarea cu extensia.
+
+Funcționarea pe montajul fizic este prezentată în secțiunea „Demonstrație”.
