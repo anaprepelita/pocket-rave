@@ -1,0 +1,17 @@
+node_modules/
+.wrangler/
+.env
+*.log
+
+build/
+
+# Generated from src/ and canonical firmware/extension sources
+dist/app.js
+dist/*.zip
+dist/PocketRaveLive.ino
+dist/video_frame.h
+
+# Locally extracted downloads and IDE state
+dist/pocket-rave-sync/
+dist/PocketRaveLive/PocketRaveLive/
+dist/PocketRaveLive/.theia/
