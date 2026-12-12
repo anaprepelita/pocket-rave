@@ -4,6 +4,19 @@ Pocket Rave este un vizualizator muzical construit cu Arduino UNO R4 Minima și 
 
 Muzica este redată pe calculator, iar ecranul afișează bare verticale care reacționează la sunet și versuri sincronizate. Utilizatorul poate alege între patru moduri de afișare.
 
+## Demonstrație
+<details>
+<summary>Vezi conectarea și utilizarea aplicației</summary>
+
+https://github.com/user-attachments/assets/2133636d-6d97-4531-ad67-50b2554c5f11
+
+</details>
+
+### Montajul în funcțiune
+Demonstrație cu melodia „Seal It with a Kiss” - Britney Spears, pornirea montajului, conectarea la aplicație și schimbarea modurilor de afișare pe OLED.
+
+https://github.com/user-attachments/assets/77021968-b89f-4db5-89e8-862f48c962b4
+
 ## Ideea proiectului
 
 Am pornit de la tutorialul
