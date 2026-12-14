@@ -30,6 +30,8 @@ După realizarea montajului și testarea animațiilor pe OLED, am extins proiect
 - **Extensia Pocket Rave Sync**, care citește metadatele și poziția playerului pentru afișarea titlului, artistului și sincronizarea versurilor.
 - **Patru moduri de afișare**, care permit alegerea combinației de bare, versuri și metadate vizibile pe OLED.
 
+Pentru aplicația web și extensie, am lucrat cu un asistent AI care a generat codul JavaScript pe baza cerințelor mele. Eu am realizat montajul, am testat funcțiile și am cerut ajustări în funcție de rezultatele obținute.
+
 ## Funcționalități
 
 Utilizatorul poate selecta unul dintre cele patru moduri:
