@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Pocket Rave Sync",
+  "version": "1.4.2",
+  "description": "Afișează titlul și artistul și sincronizează versurile Pocket Rave cu fila muzicii.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Sincronizeaza fila muzicii cu Pocket Rave",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsZtiS/uiwsGj66PeqfZUUCHWzTTw49c4AMDlQ9BOqHx/6+LzKRsq7oUU7EYRM/mvcuUQFGPkTaZ+0JhyavFc6H6LY2J7GrjYAiMxtvOj/zWVMRWTiz84A552nJBg242owCkzs4OnavG8OcQUk0LZxzzEcsWDFkffZ/orCYjAgcfx8tkKpI1yZtNhmzOzwRGgJiu8OFYSb9bcBXhFUv2py/y1HJKOKMnLfeb0NeLtydG+GB4gOOCXCZGKuzRfz9lde5vYWX7JZnYHjIcXLXvRTs6E9aqncXWM0shuG+o4KxPTNiHlzxnP3fOlhLJRJsRcrDIjMkTWRVfAEMw50mP3rQIDAQAB",
+  "externally_connectable": {
+    "matches": [
+      "https://pocketrave.ana-prepelita.workers.dev/*",
+      "https://pocketrave-anabanana.ana-prepelita.workers.dev/*",
+      "https://late-dream-1467.ana-prepelita.workers.dev/*",
+      "https://pocket-rave-ana.rollinglamb128.chatgpt.site/*"
+    ]
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://pocketrave.ana-prepelita.workers.dev/*",
+        "https://pocketrave-anabanana.ana-prepelita.workers.dev/*",
+        "https://late-dream-1467.ana-prepelita.workers.dev/*",
+        "https://pocket-rave-ana.rollinglamb128.chatgpt.site/*"
+      ],
+      "js": [
+        "page-bridge.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
