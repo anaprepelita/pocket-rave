@@ -5,6 +5,7 @@ Pocket Rave este un vizualizator muzical construit cu Arduino UNO R4 Minima și 
 Muzica este redată pe calculator, iar ecranul afișează bare verticale care reacționează la sunet și versuri sincronizate. Utilizatorul poate alege între patru moduri de afișare.
 
 ## Demonstrație
+
 <details>
 <summary>Vezi conectarea și utilizarea aplicației</summary>
 
@@ -13,6 +14,7 @@ https://github.com/user-attachments/assets/2133636d-6d97-4531-ad67-50b2554c5f11
 </details>
 
 ### Montajul în funcțiune
+
 Demonstrație cu melodia „Seal It with a Kiss” - Britney Spears, pornirea montajului, conectarea la aplicație și schimbarea modurilor de afișare pe OLED.
 
 https://github.com/user-attachments/assets/77021968-b89f-4db5-89e8-862f48c962b4
@@ -36,12 +38,12 @@ Pentru aplicația web și extensie, am lucrat cu un asistent AI care a generat c
 
 Utilizatorul poate selecta unul dintre cele patru moduri:
 
-| Mod | Conținut afișat pe OLED |
-| --- | --- |
-| Bare | Titlul melodiei, artistul și bare reactive la sunet. |
-| Bare cu versuri | Titlul melodiei, artistul, versurile și barele. |
-| Doar versuri | Versurile, fără bare, titlu sau artist. |
-| Bare cu versuri fără titlu și artist | Versurile și barele reactive. |
+| Mod                                  | Conținut afișat pe OLED                              |
+| ------------------------------------ | ---------------------------------------------------- |
+| Bare                                 | Titlul melodiei, artistul și bare reactive la sunet. |
+| Bare cu versuri                      | Titlul melodiei, artistul, versurile și barele.      |
+| Doar versuri                         | Versurile, fără bare, titlu sau artist.              |
+| Bare cu versuri fără titlu și artist | Versurile și barele reactive.                        |
 
 Versurile cu timpi sunt căutate în LRCLIB. Disponibilitatea și alinierea lor depind de înregistrarea aleasă.
 
@@ -49,13 +51,13 @@ Versurile cu timpi sunt căutate în LRCLIB. Disponibilitatea și alinierea lor 
 
 <img width="900" alt="Componentele proiectului Pocket Rave" src="https://github.com/user-attachments/assets/2dfdf1e1-996f-4bdc-af04-8c4c9e396468" />
 
-| Componentă | Cantitate | Rol |
-| --- | :---: | --- |
-| Arduino UNO R4 Minima | 1 | Controlează ecranul și primește datele prin USB. |
-| Ecran OLED SSD1306, I²C, 128 × 64 pixeli | 1 | Afișează barele și versurile melodiei. |
-| Fire Dupont | 4 | Conectează ecranul la Arduino: VCC, GND, SDA și SCL. |
-| Cablu USB de date, cu mufă USB-C pentru Arduino | 1 | Alimentează placa și permite transferul de date. |
-| Calculator cu port USB | 1 | Redă muzica și rulează aplicația de analiză audio. |
+| Componentă                                      | Cantitate | Rol                                                  |
+| ----------------------------------------------- | :-------: | ---------------------------------------------------- |
+| Arduino UNO R4 Minima                           |     1     | Controlează ecranul și primește datele prin USB.     |
+| Ecran OLED SSD1306, I²C, 128 × 64 pixeli        |     1     | Afișează barele și versurile melodiei.               |
+| Fire Dupont                                     |     4     | Conectează ecranul la Arduino: VCC, GND, SDA și SCL. |
+| Cablu USB de date, cu mufă USB-C pentru Arduino |     1     | Alimentează placa și permite transferul de date.     |
+| Calculator cu port USB                          |     1     | Redă muzica și rulează aplicația de analiză audio.   |
 
 ## Cum lucrează împreună?
 
@@ -73,12 +75,12 @@ Muzica se aude prin calculator, fără un difuzor sau un modul MP3 separat.
 
 Am conectat ecranul OLED la Arduino UNO R4 Minima folosind patru fire Dupont, cu placa deconectată de la USB.
 
-| Pin OLED | Pin Arduino | Rolul conexiunii |
-| --- | --- | --- |
-| **VCC** | **3.3V** | Alimentează ecranul cu tensiunea de 3,3 V. |
-| **GND** | **GND** | Completează circuitul și asigură masa comună. |
-| **SDA** | **A4** | Transmite datele pentru afișarea textului și graficii. |
-| **SCL** | **A5** | Furnizează semnalul de ceas care coordonează transmisia datelor. |
+| Pin OLED | Pin Arduino | Rolul conexiunii                                                 |
+| -------- | ----------- | ---------------------------------------------------------------- |
+| **VCC**  | **3.3V**    | Alimentează ecranul cu tensiunea de 3,3 V.                       |
+| **GND**  | **GND**     | Completează circuitul și asigură masa comună.                    |
+| **SDA**  | **A4**      | Transmite datele pentru afișarea textului și graficii.           |
+| **SCL**  | **A5**      | Furnizează semnalul de ceas care coordonează transmisia datelor. |
 
 SDA și SCL formează legătura de comunicație I²C dintre Arduino
 și ecran. După verificarea conexiunilor, am conectat placa la
@@ -88,20 +90,20 @@ calculator prin cablul USB de date.
 
 ### Instrumente software
 
-| Instrument | Rol în proiect |
-| --- | --- |
-| **Arduino IDE** | Editarea, compilarea și încărcarea programului pe placa Arduino. |
-| **Google Chrome** | Rularea interfeței Pocket Rave, partajarea sunetului filei și comunicarea cu placa prin Web Serial. |
-| **Node.js** | Pregătirea aplicației web și rularea verificărilor automate. |
+| Instrument           | Rol în proiect                                                                                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Arduino IDE**      | Editarea, compilarea și încărcarea programului pe placa Arduino.                                                                                        |
+| **Google Chrome**    | Rularea interfeței Pocket Rave, partajarea sunetului filei și comunicarea cu placa prin Web Serial.                                                     |
+| **Node.js**          | Pregătirea aplicației web și rularea verificărilor automate.                                                                                            |
 | **Pocket Rave Sync** | Extensie Chrome dezvoltată pentru proiect, care citește titlul, artistul și poziția playerului pentru afișarea metadatelor și sincronizarea versurilor. |
 
 ### Biblioteci Arduino
 
-| Bibliotecă | Rol în proiect |
-| --- | --- |
-| **Adafruit SSD1306** | Inițializarea ecranului și transmiterea imaginii către controlerul SSD1306. |
-| **Adafruit GFX Library** | Funcții grafice pentru desenarea dreptunghiurilor, liniilor și textului. |
-| **Wire** | Comunicația I²C dintre placa Arduino și ecranul OLED. |
+| Bibliotecă               | Rol în proiect                                                              |
+| ------------------------ | --------------------------------------------------------------------------- |
+| **Adafruit SSD1306**     | Inițializarea ecranului și transmiterea imaginii către controlerul SSD1306. |
+| **Adafruit GFX Library** | Funcții grafice pentru desenarea dreptunghiurilor, liniilor și textului.    |
+| **Wire**                 | Comunicația I²C dintre placa Arduino și ecranul OLED.                       |
 
 Bibliotecile Adafruit sunt instalate prin Library Manager.
 Adafruit BusIO este o dependență a bibliotecii Adafruit GFX.
@@ -184,7 +186,6 @@ Păstrează folderul `ChromeSync` în locația din care l-ai încărcat. O nouă
 
 3. **Revino la fila cu melodia.**  
    Folosește aceeași filă în care ai activat Pocket Rave Sync. Pornește redarea și verifică indicatorul **ON**. Dacă indicatorul nu este ON, apasă pictograma extensiei pentru activare.
-   
 4. **Partajează sunetul melodiei.**  
    Revino în Pocket Rave și apasă **Alege fila cu muzică**. Selectează fila melodiei, bifează **Share tab audio**, apoi apasă **Share**. Fila aleasă trebuie să fie aceeași în care ai activat extensia.
 
@@ -201,23 +202,25 @@ Pentru oprire, apasă **Oprește sunetul**. Înainte de a încărca un alt progr
 
 ## Organizarea codului și verificări
 
-| Fișier sau director | Rol |
-| --- | --- |
-| `src/app.js` | Coordonează interfața, captura audio și conexiunea USB. |
-| `src/core/` | Conține logica pentru versuri, metadate și codarea mesajelor. |
-| `dist/rave-worklet.js` | Analizează sunetul și calculează valorile pentru bare. |
-| `dist/PocketRaveLive/` | Conține programul Arduino și animația de pornire. |
-| `ChromeSync/` | Conține extensia pentru citirea datelor playerului. |
-| `tests/` | Conține testele automate. |
-| `scripts/` | Pregătește aplicația și pachetele de publicat. |
+| Fișier sau director    | Rol                                                           |
+| ---------------------- | ------------------------------------------------------------- |
+| `src/app.js`           | Coordonează interfața, captura audio și conexiunea USB.       |
+| `src/core/`            | Conține logica pentru versuri, metadate și codarea mesajelor. |
+| `dist/rave-worklet.js` | Analizează sunetul și calculează valorile pentru bare.        |
+| `dist/PocketRaveLive/` | Conține programul Arduino și animația de pornire.             |
+| `ChromeSync/`          | Conține extensia pentru citirea datelor playerului.           |
+| `tests/`               | Conține testele automate.                                     |
+| `scripts/`             | Pregătește aplicația și pachetele de publicat.                |
 
 Pentru verificarea codului este necesar Node.js 24 sau mai nou.
 
 Din directorul proiectului, rulează:
+
 ```bash
 npm ci
 npm run check
 ```
+
 Verificările includ analiza statică, formatarea, construirea aplicației și testele automate pentru procesarea audio, mesajele USB, versuri și comunicarea cu extensia.
 
 Funcționarea pe montajul fizic este prezentată în secțiunea „Demonstrație”.
