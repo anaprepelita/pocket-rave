@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Pocket Rave · Vizualizator muzical pentru Arduino</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <meta
+      name="description"
+      content="Bare reactive la muzică și versuri pe ecranul Arduino. Conectează placa prin USB și partajează sunetul filei tale."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content="Pocket Rave" />
+    <meta property="og:description" content="Muzica ta, în bare și versuri pe OLED." />
+    <meta
+      property="og:image"
+      content="https://pocketrave.ana-prepelita.workers.dev/assets/cover.png"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#101311" />
+  </head>
+  <body>
+    <main>
+      <div class="top">
+        <a class="identity" href="/" aria-label="Pocket Rave"
+          ><img src="/assets/logo.svg" width="58" height="58" alt="" /><span>Pocket Rave</span></a
+        >
+        <nav>
+          <a href="https://github.com/anaprepelita/pocket-rave" target="_blank" rel="noopener"
+            >Proiect pe GitHub</a
+          ><a href="https://www.youtube.com/" target="_blank" rel="noopener">Deschide YouTube</a>
+        </nav>
+      </div>
+      <h1>Muzică în pixeli</h1>
+      <p class="sub">
+        Redă melodia pe calculator, în Chrome sau Edge. Barele funcționează cu orice melodie din
+        fila partajată cu sunet. Pentru text, adaugă versurile melodiei.
+      </p>
+      <div class="note">
+        <strong>Programul necesar:</strong>
+        <a href="PocketRaveLive.zip" download>PocketRaveLive.zip</a>. Dezarhivează și deschide
+        fișierul <strong>PocketRaveLive.ino</strong>. Dacă este deja încărcat pe placă, închide
+        <strong>Serial Monitor</strong> și continuă cu pasul 1.
+      </div>
+      <div class="grid">
+        <section class="card">
+          <h2>1. Conectează placa</h2>
+          <p>
+            Conectează Arduino UNO R4 Minima prin USB și alege portul plăcii din lista browserului.
+          </p>
+          <button id="connect">Conectează Arduino</button>
+          <div id="serialStatus" class="status" role="status">Placă neconectată</div>
+        </section>
+        <section class="card">
+          <h2>2. Alege muzica</h2>
+          <p id="captureHelp">
+            Alege fila cu muzică și bifează
+            <strong>„Share tab audio” / „Distribuie sunetul filei”</strong>, apoi apasă Share.
+          </p>
+          <button id="capture" disabled>Alege fila cu muzică</button>
+          <div id="audioStatus" class="status" role="status">Aștept conectarea plăcii</div>
+          <div id="trackStatus" class="status" role="status" hidden></div>
+        </section>
+      </div>
+      <section class="preview" aria-label="Previzualizare sunet">
+        <div class="preview-top">
+          <span id="liveLabel">Sunet oprit</span><span id="frameLabel">Aștept muzica</span>
+        </div>
+        <canvas
+          id="wave"
+          width="900"
+          height="180"
+          aria-label="Egalizator cu bare verticale"
+        ></canvas>
+        <div class="meter" aria-hidden="true"><span id="bassMeter"></span></div>
+        <div class="controls">
+          <label
+            >Sensibilitate
+            <input id="sensitivity" type="range" min="0.5" max="3" step="0.1" value="1" /><output
+              id="gainValue"
+              >1.0×</output
+            ></label
+          >
+          <select id="visualMode" aria-label="Animația de pe OLED">
+            <option value="0">Bare</option>
+            <option value="1">Bare cu versuri</option>
+            <option value="2">Doar versuri</option>
+            <option value="3">Bare cu versuri fără titlu și artist</option>
+          </select>
+          <button id="stop" class="secondary" disabled>Oprește sunetul</button>
+        </div>
+      </section>
+      <div id="notice" role="alert"></div>
+      <section id="lyricsPanel" class="card" hidden>
+        <h2>Versurile melodiei</h2>
+        <p class="lyrics-intro">Apasă pe clip pentru a încărca și sincroniza versurile.</p>
+        <div id="lookupStatus" class="status" role="status"></div>
+        <section id="sourceClip" class="source-clip" hidden aria-label="Clipul pentru sincronizare">
+          <button
+            id="syncSourceClip"
+            class="secondary source-clip-button"
+            type="button"
+            disabled
+            aria-label="Sincronizează versurile cu acest clip"
+          >
+            <img
+              id="sourceClipImage"
+              width="320"
+              height="180"
+              alt="Miniatura clipului identificat"
+              loading="lazy"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            />
+            <span class="source-clip-copy"
+              ><strong id="sourceClipTitle"></strong><span id="sourceClipArtist"></span
+              ><span id="sourceClipDuration"></span
+              ><span class="source-clip-action">Sincronizează cu acest clip</span></span
+            >
+          </button>
+          <p id="sourceClipStatus" class="status" role="status"></p>
+        </section>
+        <p class="lyrics-note">
+          Timpii sunt căutați în
+          <a href="https://lrclib.net/" target="_blank" rel="noopener">LRCLIB</a>. Unele melodii sau
+          remixuri nu au versuri sincronizate disponibile.
+        </p>
+
+        <div id="lyricsStatus" class="status" role="status">
+          Alege clipul pentru versuri sincronizate.
+        </div>
+        <section id="syncedLyrics" class="synced-lyrics" hidden aria-label="Versuri sincronizate">
+          <span id="lyricTime" class="lyric-time"></span>
+          <p id="lyricPreview"></p>
+        </section>
+      </section>
+
+      <details>
+        <summary>Dacă undele nu se mișcă</summary>
+        <p>
+          Melodia trebuie să ruleze pe calculator, în fila pe care ai ales-o. Dacă pagina spune că
+          lipsește sunetul, alege din nou fila și bifează „Share tab audio”. Dacă placa nu se
+          conectează, închide Serial Monitor și alte pagini conectate la Arduino. Pentru un nou
+          Upload, deconectează mai întâi placa din această pagină.
+        </p>
+        <p>
+          Barele analizează sunetul filei partajate. Pentru versuri sincronizate sunt necesare
+          extensia activă și timpi potriviți înregistrării. Apasă pe cardul clipului pentru a
+          încărca și sincroniza versurile disponibile.
+        </p>
+      </details>
+      <footer>
+        Analiza audio și conexiunea USB se fac în browser. Sunetul nu este trimis de aplicație pe
+        internet. Căutarea versurilor trimite titlul și artistul către LRCLIB. Muzica se aude în
+        continuare pe calculator.
+      </footer>
+    </main>
+
+    <script src="/public-sync.js?v=1.4.1"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

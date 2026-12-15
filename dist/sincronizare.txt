@@ -1,0 +1,25 @@
+POCKET RAVE SYNC — VERSIUNEA PUBLICA 1.4.2
+
+Pagina oficiala: https://pocketrave.ana-prepelita.workers.dev
+
+Instalare in Chrome:
+1. Dezarhiveaza pachetul intr-un folder stabil.
+2. Deschide chrome://extensions/ si activeaza Developer mode.
+3. Apasa Load unpacked si selecteaza folderul ChromeSync.
+4. Deschide fila cu melodia si apasa pictograma extensiei.
+5. In pagina Pocket Rave partajeaza aceeasi fila cu sunet.
+6. Pentru versuri selecteaza Bare cu versuri si apasa cardul clipului.
+   Titlul si artistul apar si in modul Bare.
+
+Daca ai deja extensia din proiectul local, actualizeaza fisierele din
+folderul incarcat si apasa Reload la extensie. Reincarca pagina Pocket Rave.
+
+Permisiuni: activeTab (fila pe care apesi), scripting (citirea playerului),
+storage.session (starea sesiunii) si adresa serverului local pentru
+compatibilitate cu varianta precedenta.
+Pagina publica autorizata poate citi numai starea playerului ales.
+Nu are acces la celelalte file prin acest canal si nu poate selecta file.
+Pozitia, titlul si datele playerului raman in browser. Sunetul nu este
+trimis catre site de extensie.
+Cheia key din manifest este publica si pastreaza identificatorul extensiei.
+O noua apasare pe pictograma in fila muzicii opreste sincronizarea.

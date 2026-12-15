@@ -1,0 +1,25 @@
+{
+  "name": "pocket-rave",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vizualizator muzical pentru Arduino UNO R4 Minima și OLED SSD1306",
+  "scripts": {
+    "test": "npm run build && node scripts/check.cjs && node tests/core.test.cjs && node tests/audio.test.cjs && node tests/public-sync.test.cjs && node tests/extension.test.cjs && node tests/page-bridge.test.cjs && node tests/badge-state.test.cjs",
+    "format": "prettier --write src/**/*.{js,mjs} dist/index.html dist/styles.css dist/rave-worklet.js dist/public-sync.js ChromeSync/*.js ChromeSync/README.md tests/*.cjs scripts/*.cjs *.mjs README.md docs/*.md",
+    "format:check": "prettier --check src/**/*.{js,mjs} dist/index.html dist/styles.css dist/rave-worklet.js dist/public-sync.js ChromeSync/*.js ChromeSync/README.md tests/*.cjs scripts/*.cjs *.mjs README.md docs/*.md",
+    "package": "node scripts/package.cjs",
+    "build": "node scripts/build.cjs",
+    "lint": "eslint src ChromeSync scripts tests dist/public-sync.js dist/rave-worklet.js",
+    "check": "npm run lint && npm run format:check && npm test",
+    "publication:prepare": "node scripts/prepare-publication.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "fflate": "0.8.2",
+    "prettier": "3.6.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
